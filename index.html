@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.dropboxapi.com https://content.dropboxapi.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffda5c" />
+    <meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d1f19" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="PDF 서재" />
@@ -17,23 +18,20 @@
     <link rel="icon" href="./icons/icon-192.png" />
     <title>PDF 서재</title>
     <style>
-      /* 여는 화면: 앱이 준비될 때까지 잠깐(노랑 바탕 + 위아래로 살짝 움직이는 고양이 책 + 연두 점 셋) */
-      #splash { position: fixed; inset: 0; z-index: 100; background: #ffe9a6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: opacity .35s ease; }
+      /* 0.80.8 로딩 화면 S1(사용자 고름): 빈 선반과 노란 책갈피 끈(서재 빈 상태 그림), 앱 색(크림·먹 / 어두운 화면 먹 바탕), 끈만 살짝 흔들림 */
+      #splash { position: fixed; inset: 0; z-index: 100; background: #fbf8f1; color: #2a2823; --ribbon: #ffd86b; --ribbon-line: #f2c11d; display: flex; align-items: center; justify-content: center; transition: opacity .35s ease; }
+      @media (prefers-color-scheme: dark) { #splash { background: #1d1f19; color: #ece9dc; --ribbon: #e8c867; --ribbon-line: #f0d27a; } }
       #splash.out { opacity: 0; pointer-events: none; }
-      #splash .splash-book { width: 132px; height: 132px; animation: splash-bob 1.6s ease-in-out infinite; filter: drop-shadow(0 1.5px 2.5px rgba(70, 60, 35, .38)) drop-shadow(0 0 .5px rgba(70, 60, 35, .35)); }
-      #splash .splash-dots { display: flex; gap: 7px; }
-      #splash .splash-dots i { width: 7px; height: 7px; border-radius: 50%; background: #9fd06a; opacity: .35; animation: splash-dot 1.2s ease-in-out infinite; }
-      #splash .splash-dots i:nth-child(2) { animation-delay: .2s; }
-      #splash .splash-dots i:nth-child(3) { animation-delay: .4s; }
-      @keyframes splash-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-      @keyframes splash-dot { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-      @media (prefers-reduced-motion: reduce) { #splash .splash-book, #splash .splash-dots i { animation: none; opacity: .8; } }
+      #splash .splash-shelf { width: 168px; height: auto; }
+      #splash .splash-ribbon { transform-box: fill-box; transform-origin: 50% 0; animation: splash-sway 2.4s ease-in-out infinite; }
+      @keyframes splash-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+      @media (prefers-reduced-motion: reduce) { #splash .splash-ribbon { animation: none; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-CXDc_kjs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-bbYb8Dht.css">
+    <script type="module" crossorigin src="./assets/index-vq_lurgS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BNRivJhV.css">
   </head>
   <body>
-    <div id="splash" role="presentation"><svg class="splash-book" aria-hidden="true" viewBox="105 92 354 318" xmlns="http://www.w3.org/2000/svg"><g stroke-linecap="round" stroke-linejoin="round"><path d="M374 368C410 341 417 308 408 269C400 234 407 206 427 205C446 204 450 226 433 234" fill="none" stroke="#d994a6" stroke-width="18"/><path d="M111 357Q187 350 256 392Q325 350 401 357L401 368Q326 364 256 404Q186 364 111 368Z" fill="#dbd3be"/><path d="M111 204L132 105Q136 91 145 105L185 185Q221 190 256 210V388Q187 349 111 357Z" fill="#fffdf7"/><path d="M256 210Q291 190 327 185L367 105Q376 91 380 105L401 204V357Q325 349 256 388Z" fill="#f4eedf"/><path d="M132 174L142 128L165 174Z M347 174L370 128L380 174Z" fill="#e8b4bf"/><path d="M256 214V382" fill="none" stroke="#ddd4bf" stroke-width="5"/><path d="M149 249H219" stroke="#ffd86b" stroke-width="22"/><path d="M149 249H219M149 282H219M149 315H196M292 249H362M292 282H362M292 315H339" stroke="#aba182" stroke-width="8"/></g></svg><div class="splash-dots"><i></i><i></i><i></i></div></div>
+    <div id="splash" role="presentation"><svg class="splash-shelf" aria-hidden="true" viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 70h104"/><path d="M14 70v8M106 70v8" opacity=".5"/><path d="M30 70V30h12v40M42 70V38h9v32" opacity=".55"/><path d="M84 70l-7-33 10-2 7 33" opacity=".55"/><path class="splash-ribbon" d="M36 30v24l-3 5 3-2 3 2-3-5" stroke="var(--ribbon-line)" fill="var(--ribbon)"/></svg></div>
     <div id="top-cap" aria-hidden="true"></div>
     <div id="app"></div>
   </body>
