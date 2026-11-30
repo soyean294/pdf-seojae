@@ -3,8 +3,8 @@
 //   설치: 그 판의 화면(HTML)과 묶음 파일을 모두 받아 둔다 → 기다림 → 앱의 「새 판이 있습니다」 알림을 누르거나
 //   앱을 완전히 닫았다 열면 바뀐다 → 지난 판 캐시를 지운다(글자 인식 캐시는 둠).
 //   화면(HTML)은 저장본 우선: 와이파이가 약해도 첫 화면을 기다리지 않는다. 새 판은 sw.js가 바뀌는 것으로 안다.
-const VERSION = "0.80.26-f74e008b";
-const ASSETS = ["./assets/annot-BpFHhTQJ.js","./assets/annset-ei_iyWlO.js","./assets/barorder-DAepcbJP.js","./assets/covers-Dw8NBZtV.js","./assets/design-review-sheets-vyTHbSRM.js","./assets/fileops-k1XTJlgj.js","./assets/files-actions-C03qdhRS.js","./assets/handwriting-CPTbUa9e.js","./assets/index-Cf2RO7ZK.js","./assets/index-D7m6e6-O.css","./assets/notes-Dh0eHnWr.js","./assets/notesheets-ByEfj5z3.js","./assets/notesui-kbGzScqx.js","./assets/oldhangul-sans-BJjuKyTN.woff2","./assets/opfs-worker-DrJoTbMF.js","./assets/pdf.worker.min-CIqJB0yW.mjs","./assets/pdfconst-B9TX_4z5.js","./assets/reader-BQ7aS4tC.js","./assets/searchui-C9d2PU-L.js","./assets/settings-CSu0cIr7.js","./assets/splitview-CzQMnPRk.js","./assets/storageui-B_qg0awr.js","./assets/taps-B4aYCH1y.js","./assets/viewer-Dk2WeCB8.js","./icons/cat-book.svg","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png","./icons/logo.svg","./manifest.webmanifest","./pdfjs-wasm/jbig2.wasm","./pdfjs-wasm/openjpeg.wasm","./pdfjs-wasm/qcms_bg.wasm"];
+const VERSION = "0.80.27-5b1a1ff9";
+const ASSETS = ["./assets/annot-BFpo8pVX.js","./assets/annset-CCHb-dBZ.js","./assets/barorder-E1z2vuix.js","./assets/covers-UmyK-1m8.js","./assets/design-review-sheets-C7TFuVz3.js","./assets/fileops-BYQw-e1l.js","./assets/files-actions-Db7aaEap.js","./assets/handwriting-CdbeN5Gn.js","./assets/index-Bt8wvFjV.js","./assets/index-D7m6e6-O.css","./assets/notes-jg1_knSv.js","./assets/notesheets-B7MkgUpM.js","./assets/notesui-xmvyF9On.js","./assets/oldhangul-sans-BJjuKyTN.woff2","./assets/opfs-worker-DrJoTbMF.js","./assets/pdf.worker.min-CIqJB0yW.mjs","./assets/pdfconst-B9TX_4z5.js","./assets/reader-DHL1USVS.js","./assets/searchui-B6J3LsFm.js","./assets/settings-DGsjbJUe.js","./assets/splitview-BDRIqyuX.js","./assets/storageui-BBu01Bxj.js","./assets/taps-BTmBKN1Y.js","./assets/viewer-Dk2WeCB8.js","./icons/cat-book.svg","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png","./icons/logo.svg","./manifest.webmanifest","./pdfjs-wasm/jbig2.wasm","./pdfjs-wasm/openjpeg.wasm","./pdfjs-wasm/qcms_bg.wasm"];
 const PREFIX = 'pdf-reader-app-';
 const CACHE = PREFIX + VERSION;
 const SHELL_KEY = new URL('./', self.registration.scope).href;
@@ -101,8 +101,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   // 나머지(js·css·아이콘): 저장본 우선, 없으면 받아서 이 판 캐시에 넣음
+  // ignoreVary(0.80.27): 서버가 `Vary: Origin`을 붙이면(vite preview 등 — GitHub Pages는 안 붙임) 설치 때 받은 것과
+  // 모듈 스크립트 요청(Origin 머리 있음)이 달라 캐시를 지나쳐 오프라인에서 첫 묶음이 안 뜬다. 묶음 이름에 해시가 있어 무시해도 안전
   e.respondWith(
-    caches.match(req).then(
+    caches.match(req, { ignoreVary: true }).then(
       (hit) =>
         hit ||
         fetch(req).then((r) => {
