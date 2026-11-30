@@ -3,14 +3,17 @@
 //   설치: 그 판의 화면(HTML)과 묶음 파일을 모두 받아 둔다 → 기다림 → 앱의 「새 판이 있습니다」 알림을 누르거나
 //   앱을 완전히 닫았다 열면 바뀐다 → 지난 판 캐시를 지운다(글자 인식 캐시는 둠).
 //   화면(HTML)은 저장본 우선: 와이파이가 약해도 첫 화면을 기다리지 않는다. 새 판은 sw.js가 바뀌는 것으로 안다.
-const VERSION = "0.80.28-32348535";
-const ASSETS = ["./assets/annot-CbHOCl-k.js","./assets/annset-B66-osjQ.js","./assets/barorder-DvSrOJe3.js","./assets/covers-CVhj285X.js","./assets/design-review-sheets-DmgIrlcW.js","./assets/fileops-DROGzAn2.js","./assets/files-actions-BfD8ly-y.js","./assets/handwriting-DlPWd4xb.js","./assets/index-Cb1YSrI_.css","./assets/index-DjDIdAxp.js","./assets/notes-Ur0ROztt.js","./assets/notesheets-Cmb8I021.js","./assets/notesui-CuVO0GDB.js","./assets/oldhangul-sans-BJjuKyTN.woff2","./assets/opfs-worker-DrJoTbMF.js","./assets/pdf.worker.min-CIqJB0yW.mjs","./assets/pdfconst-B9TX_4z5.js","./assets/reader-DkodGP3O.js","./assets/searchui-DBtXfM6b.js","./assets/settings-COnaWWzl.js","./assets/splitview-Btg5T6d2.js","./assets/storageui-lCGaYiHP.js","./assets/taps-DBvR9X2f.js","./assets/viewer-Dk2WeCB8.js","./icons/cat-book.svg","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png","./icons/logo.svg","./manifest.webmanifest","./pdfjs-wasm/jbig2.wasm","./pdfjs-wasm/openjpeg.wasm","./pdfjs-wasm/qcms_bg.wasm"];
+const VERSION = "0.80.31-75c8a3f5";
+const ASSETS = ["./assets/annot-3KeR9w71.js","./assets/annset-UFLXYAEc.js","./assets/barorder-hOOgQnO6.js","./assets/covers-BpGt82Hw.js","./assets/design-review-sheets-BV7_eDfA.js","./assets/fileops-DaHVTSUi.js","./assets/files-actions-D2bQYmsm.js","./assets/handwriting-DP1EPAii.js","./assets/index-Bt_8kPCx.css","./assets/index-DDkPgqsJ.js","./assets/notes-gFeTwgNm.js","./assets/notesheets-BSzRkbSA.js","./assets/notesui-CdU4dL_W.js","./assets/oldhangul-sans-BJjuKyTN.woff2","./assets/opfs-worker-DrJoTbMF.js","./assets/pdf.worker.min-CIqJB0yW.mjs","./assets/pdfconst-B9TX_4z5.js","./assets/reader-DDCzW3Yg.js","./assets/searchui-BLNGL1WX.js","./assets/settings-BARZv3Zi.js","./assets/splitview-BfwwLOU2.js","./assets/storageui-BwixW_nF.js","./assets/taps-BzTOna_g.js","./assets/viewer-C7pE6Ddy.js","./icons/cat-book.svg","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png","./icons/logo.svg","./manifest.webmanifest","./pdfjs-wasm/jbig2.wasm","./pdfjs-wasm/openjpeg.wasm","./pdfjs-wasm/qcms_bg.wasm"];
 const PREFIX = 'pdf-reader-app-';
 const CACHE = PREFIX + VERSION;
 const SHELL_KEY = new URL('./', self.registration.scope).href;
-// 글자 인식(tesseract.js) 프로그램·언어 자료: 한 번 받으면 저장해 두고 오프라인에서도 쓴다
-const OCR_CACHE = 'pdf-reader-ocr-v1';
-const isOcr = (url) => (url.host === 'cdn.jsdelivr.net' || url.host === 'tessdata.projectnaptha.com') && /tesseract/.test(url.href);
+// 글자 인식(tesseract.js) 프로그램·언어 자료: 한 번 받으면 저장해 두고 오프라인에서도 쓴다.
+// 0.80.29부터 앱과 같은 출처 ocr/(판 캐시와 따로 — 판이 바뀌어도 다시 받지 않음). v1(jsdelivr 시절)은 activate가 지움.
+// 파일 이름에 판이 없으므로 tesseract.js를 올리면 이름을 v3으로 바꿔 옛것을 버린다.
+const OCR_CACHE = 'pdf-reader-ocr-v2';
+const OCR_BASE = new URL('./ocr/', self.registration.scope).href;
+const isOcr = (url) => url.href.startsWith(OCR_BASE);
 // 글꼴(Google Fonts): CSS는 저장본을 먼저 쓰고 뒤에서 새로 받음, 글꼴 파일(주소에 판이 박힘)은 저장본 우선
 const FONT_CACHE = 'pdf-reader-fonts-v1';
 const isFontCss = (url) => url.host === 'fonts.googleapis.com';
