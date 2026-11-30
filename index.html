@@ -5,7 +5,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.dropboxapi.com https://content.dropboxapi.com; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1d1f19" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#1a1815" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="PDF 서재" />
@@ -20,15 +20,15 @@
     <style>
       /* 0.80.8 로딩 화면 S1(사용자 고름): 빈 선반과 노란 책갈피 끈(서재 빈 상태 그림), 앱 색(크림·먹 / 어두운 화면 먹 바탕), 끈만 살짝 흔들림 */
       #splash { position: fixed; inset: 0; z-index: 100; background: #fbf8f1; color: #2a2823; --ribbon: #ffd86b; --ribbon-line: #f2c11d; display: flex; align-items: center; justify-content: center; transition: opacity .35s ease; }
-      @media (prefers-color-scheme: dark) { #splash { background: #1d1f19; color: #ece9dc; --ribbon: #e8c867; --ribbon-line: #f0d27a; } }
+      @media (prefers-color-scheme: dark) { #splash { background: #1a1815; color: #ede7db; --ribbon: #e8c867; --ribbon-line: #f0d27a; } }
       #splash.out { opacity: 0; pointer-events: none; }
       #splash .splash-shelf { width: 168px; height: auto; }
       #splash .splash-ribbon { transform-box: fill-box; transform-origin: 50% 0; animation: splash-sway 2.4s ease-in-out infinite; }
       @keyframes splash-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
       @media (prefers-reduced-motion: reduce) { #splash .splash-ribbon { animation: none; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-DDkPgqsJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bt_8kPCx.css">
+    <script type="module" crossorigin src="./assets/index-DwPRgG-V.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BVvlaDAM.css">
   </head>
   <body>
     <div id="splash" role="presentation"><svg class="splash-shelf" aria-hidden="true" viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 70h104"/><path d="M14 70v8M106 70v8" opacity=".5"/><path d="M30 70V30h12v40M42 70V38h9v32" opacity=".55"/><path d="M84 70l-7-33 10-2 7 33" opacity=".55"/><path class="splash-ribbon" d="M36 30v24l-3 5 3-2 3 2-3-5" stroke="var(--ribbon-line)" fill="var(--ribbon)"/></svg></div>
